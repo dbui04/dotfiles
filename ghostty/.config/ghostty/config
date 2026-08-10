@@ -1,0 +1,15 @@
+macos-option-as-alt = true
+
+command = /opt/homebrew/bin/nu
+
+shell-integration = nushell
+shell-integration-features = sudo,ssh-terminfo,ssh-env
+theme = Catppuccin Mocha
+
+keybind = ctrl+h=goto_split:left
+keybind = ctrl+j=goto_split:bottom
+keybind = ctrl+k=goto_split:top
+keybind = ctrl+l=goto_split:right
+
+keybind = super+shift+d=new_split:down
+keybind = chain=resize_split:down,200
