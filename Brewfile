@@ -27,3 +27,7 @@ brew "tombi" # LSP + Formatter for TOML
 
 # JSON
 brew "jq" # JSON formatter
+
+brew "tree-sitter-cli" # Needed by nvim-treesitter
+brew "ripgrep" # Needed by mini.pick
+brew "fd" # Needed by mini.pick
