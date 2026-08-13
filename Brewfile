@@ -1,23 +1,22 @@
-# Necessary tools
-brew "stow" # GNU Stow for dotfiles symlinks
-brew "nushell"  # Favorite default shell
-brew "neovim" # Favorite text editor
-#cask "ghostty"  # Favorite terminal
+# necessary tools
+brew "stow" # gnu stow for dotfiles symlinks
+brew "nushell"  # favorite default shell
+brew "neovim" # favorite text editor
+#cask "ghostty"  # favorite terminal
 
-# Dev tools
+# dev tools
 
-# Python
-brew "ty" # Python lsp + type-checking
-brew "ruff" # Python formatter + linter
+# python
+brew "ty" # python lsp + type-checking
+brew "ruff" # python formatter + linter
 
-# Bash
-brew "bash-language-server" # Bash lsp
-brew "shellcheck" # Provides diagnostics for bash-language-server
-brew "shfmt" # Bash formatter, invoked by bash-language-server
+# bash
+brew "bash-language-server" # bash lsp
+brew "shellcheck" # provides diagnostics for bash-language-server
+brew "shfmt" # bash formatter, invoked by bash-language-server
 
-# Lua
-brew "lua-language-server" # Lua lsp
-brew "stylua" # Formatter for Lua
+# lua
+brew "emmylua_ls" # Lua lsp + formatter
 
 # Markdown
 brew "mdformat" # Formatter for MD

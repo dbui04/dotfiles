@@ -15,7 +15,7 @@ vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("bashls")
 
 -- Lua
-vim.lsp.enable("lua_ls")
+vim.lsp.enable("emmylua_ls")
 
 -- TOML
 vim.lsp.enable("tombi")
