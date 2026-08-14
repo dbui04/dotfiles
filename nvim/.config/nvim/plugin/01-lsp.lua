@@ -1,5 +1,5 @@
 vim.pack.add({
-	"https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/neovim/nvim-lspconfig"
 })
 
 -- C/C++
@@ -20,16 +20,5 @@ vim.lsp.enable("emmylua_ls")
 -- TOML
 vim.lsp.enable("tombi")
 
--- require("mason").setup()
---
--- require("mason-lspconfig").setup({
--- 	ensure_installed = {
--- 		"tombi",
--- 		"jsonls",
--- 		"astro",
--- 	},
--- })
-
--- require("mason-tool-installer").setup({
--- 	ensure_installed = { "denols" },
--- })
+-- YAML
+vim.lsp.enable("yamlls")
