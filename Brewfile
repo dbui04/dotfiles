@@ -2,6 +2,8 @@
 brew "stow" # gnu stow for dotfiles symlinks
 brew "nushell"  # favorite default shell
 brew "neovim" # favorite text editor
+brew "imagemagick" # required by neovim's snacks.image
+brew "ghostscript" # used by imagemagick to render pdf
 #cask "ghostty"  # favorite terminal
 
 # dev tools
