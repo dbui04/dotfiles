@@ -22,3 +22,9 @@ vim.lsp.enable("tombi")
 
 -- YAML
 vim.lsp.enable("yamlls")
+
+-- Latex
+vim.lsp.enable("texlab")
+
+-- nu
+vim.lsp.enable("nushell")

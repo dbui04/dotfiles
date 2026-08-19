@@ -19,7 +19,18 @@
 alias gcc = gcc-15
 
 $env.config.show_banner = false
-$env.path ++= ["/Users/db/.nix-profile/bin", "/opt/homebrew/bin", "/Users/db/.local/bin", "/Users/db/go/bin", "~/.orbstack/bin", "/nix/var/nix/profiles/default/bin"]
+$env.EDITOR = "nvim"
+$env.VISUAL = "nvim"
+$env.path ++= [
+    "/opt/homebrew/bin"
+    "~/.local/bin"
+    "~/go/bin"
+    "~/.orbstack/bin"
+    "/Library/TeX/texbin"
+]
 $env.config.buffer_editor = "/opt/homebrew/bin/nvim"
-$env.SSH_AUTH_SOCK = "/Users/db/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
-source "/Users/db/.cargo/env.nu"
+$env.SSH_AUTH_SOCK = (
+    $env.home
+    | path join "Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+)
+source "~/.cargo/env.nu"

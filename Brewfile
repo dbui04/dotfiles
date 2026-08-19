@@ -4,6 +4,10 @@ brew "nushell"  # favorite default shell
 brew "neovim" # favorite text editor
 brew "imagemagick" # required by neovim's snacks.image
 brew "ghostscript" # used by imagemagick to render pdf
+brew "gitleaks" # used to detect plain text api keys, passwords in files before commit
+brew "pre-commit" # hook to run gitleaks before every commit
+cask "basictex" # Needed to install latexmk for Vimtex plugin (nvim)
+cask "skim" # PDF viewer with continuous rendering for Vimtex
 #cask "ghostty"  # favorite terminal
 
 # dev tools
@@ -31,6 +35,9 @@ brew "jq" # JSON formatter
 
 # YAML
 brew "yaml-language-server" # YAML lsp + formatter
+
+# Latex
+brew "texlab" # Latex LSP
 
 brew "tree-sitter-cli" # Needed by nvim-treesitter
 brew "ripgrep" # Needed by mini.pick

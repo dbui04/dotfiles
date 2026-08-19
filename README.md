@@ -5,18 +5,24 @@ different app/tool configurations, along with easy migration to new machines.
 
 # How to use
 
-1. Install necessary packages (specified in the `Brewfile`):
+1. Run all setup (only need to run once and does everything below)
+
+```sh
+bash setup.sh
+```
+
+2. Install necessary packages (specified in the `Brewfile`):
 
 ```sh
 brew bundle
 ```
 
-2. Create symlinks for configurations in the home folder with `stow`:
+3. Create symlinks for configurations in the home folder with `stow`:
 
 - To create symlinks for all configurations:
 
 ```sh
-stow -t ~ .
+stow -t ~ */
 # -t sets the target destination ($HOME in this case). Without this option, stow will by default deploy to the current parent folder.
 ```
 
@@ -33,6 +39,8 @@ stow -D -t ~ nvim # Remove the symlink only, not the files in this repo
 ```
 
 # How to update this repo
+
+**`pre-commit install` must be run once after this repo is cloned, before any further commit.**
 
 1. The `Brewfile`
 

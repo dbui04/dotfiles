@@ -12,7 +12,8 @@ require("conform").setup({
   },
   formatters_by_ft = {
     markdown = { "mdformat" },
-    json = { "jq" }
+    json = { "jq" },
+    nu = { "nufmt" }
   },
   format_on_save = {
     -- These options will be passed to conform.format()
