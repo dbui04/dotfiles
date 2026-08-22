@@ -28,3 +28,21 @@ vim.lsp.enable("texlab")
 
 -- nu
 vim.lsp.enable("nushell")
+
+-- Typst
+vim.lsp.enable("tinymist")
+
+vim.keymap.set("n", "<leader>tp", function ()
+  local client = vim.lsp.get_clients({
+    name = "tinymist",
+    bufnr = 0
+  })[1]
+
+  if client then
+    client:exec_cmd({
+      command = "tinymist.startDefaultPreview",
+      title = "Typst Preview"
+    })
+  end
+end, { desc = "Typst preview" }
+)

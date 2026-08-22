@@ -39,6 +39,9 @@ brew "yaml-language-server" # YAML lsp + formatter
 # Latex
 brew "texlab" # Latex LSP
 
+# Typst
+brew "tinymist" # Typst LSP and formatter
+
 brew "tree-sitter-cli" # Needed by nvim-treesitter
 brew "ripgrep" # Needed by mini.pick
 brew "fd" # Needed by mini.pick
