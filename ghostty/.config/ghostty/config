@@ -1,10 +1,12 @@
 macos-option-as-alt = true
+auto-update = off
 
 command = /opt/homebrew/bin/nu
 
 shell-integration = nushell
 shell-integration-features = sudo,ssh-terminfo,ssh-env
-theme = Catppuccin Mocha
+# theme = light: Gruvbox Material Light, dark: Gruvbox Material Dark
+theme = dark: everforest-dark-med, light: everforest-light-med
 
 keybind = ctrl+h=goto_split:left
 keybind = ctrl+j=goto_split:bottom

@@ -1,0 +1,47 @@
+schemaVersion: "2"
+kind: sandbox
+name: pi
+displayName: Pi
+description: A minimal agent harness.
+
+sandbox:
+  image: "docker/sandbox-templates:shell-docker"
+  entrypoint: [pi]
+
+permissions:
+  network:
+    allow: [registry.npmjs.org, pi.dev, openrouter.ai]
+
+credentials:
+  - service: open-router
+    # apiKey:
+    #   name: OPENROUTER_API_KEY
+    #   proxyManaged: true
+    #   inject:
+    #     - domain: openrouter.ai
+    #       header: Authorization
+    #       format: "Bearer %s"
+
+  - service: openai
+    oauth:
+      tokenEndpoint:
+        host: auth.openai.com
+        path: /oauth/token
+      # sentinels:
+      #   accessToken: openai-access-proxy-managed
+      #   refreshToken: openai-refresh-proxy-managed
+      credentialFile:
+        path: ~/.pi/agent/auth.json
+        structure:
+          openai-codex:
+            type: oauth
+            access: "{{.AccessToken}}"
+            refresh: "{{.RefreshToken}}"
+            expires: "{{.ExpiresAt}}"
+      passthrough: true
+
+setup:
+  install:
+    - command: "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
+      user: "1000"
+      description: Install Pi

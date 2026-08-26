@@ -5,24 +5,28 @@ different app/tool configurations, along with easy migration to new machines.
 
 # How to use
 
-1. Run all setup (only need to run once and does everything below)
+1. Clone this repo to `~/.dotfiles`
+
+1. Run all setup (only need to run once)
 
 ```sh
 bash setup.sh
 ```
 
-2. Install necessary packages (specified in the `Brewfile`):
+# Commands
+
+1. Install necessary packages (specified in the `Brewfile`):
 
 ```sh
 brew bundle
 ```
 
-3. Create symlinks for configurations in the home folder with `stow`:
+2. Create symlinks for configurations in the home folder with `stow`:
 
 - To create symlinks for all configurations:
 
 ```sh
-stow -t ~ */
+stow -t ~ ./*/
 # -t sets the target destination ($HOME in this case). Without this option, stow will by default deploy to the current parent folder.
 ```
 

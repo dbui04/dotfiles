@@ -6,9 +6,11 @@ brew "imagemagick" # required by neovim's snacks.image
 brew "ghostscript" # used by imagemagick to render pdf
 brew "gitleaks" # used to detect plain text api keys, passwords in files before commit
 brew "pre-commit" # hook to run gitleaks before every commit
+brew "orbstack" # Docker and Linux VMs
+cask "ghostty"  # favorite terminal
 cask "basictex" # Needed to install latexmk for Vimtex plugin (nvim)
 cask "skim" # PDF viewer with continuous rendering for Vimtex
-#cask "ghostty"  # favorite terminal
+cask "docker/tap/sbx", trusted: true # Docker Sandboxes runs coding agents inside microVMs
 
 # dev tools
 

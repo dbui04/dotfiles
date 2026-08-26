@@ -1,0 +1,9 @@
+schemaVersion: "2"
+kind: sandbox
+name: codex-profile
+extends: codex
+
+sandbox:
+  command:
+    - --profile
+    - global

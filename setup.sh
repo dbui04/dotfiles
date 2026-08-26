@@ -6,7 +6,7 @@ set -euo pipefail
 brew bundle
 
 # Copy config into home
-stow -t "$HOME" nvim ghostty nushell ssh
+stow -t "$HOME" ./*/
 
 # Install latexmk as required by vimtex for continuous compilation
 sudo tlmgr update --self
