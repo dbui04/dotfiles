@@ -24,19 +24,12 @@ alias codex = sbx run codex
 alias pi = sbx run pi --kit ~/.config/sbx/pi/ # Disable for now because Codex OAuth doesn't work for Pi yet (a sbx bug, see https://github.com/docker/sbx-releases/issues/160) 
 
 $env.config.show_banner = false
-$env.LS_COLORS = "fi=0"
+
 $env.EDITOR = "nvim"
 $env.VISUAL = "nvim"
-$env.path ++= [
-    "/opt/homebrew/bin"
-    "~/.local/bin"
-    "~/go/bin"
-    "~/.orbstack/bin"
-    "/Library/TeX/texbin"
-]
-$env.config.buffer_editor = "/opt/homebrew/bin/nvim"
-$env.SSH_AUTH_SOCK = (
-    $env.home
-    | path join "Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
-)
+
+# Cargo
 source "~/.cargo/env.nu"
+
+# zoxide
+source ~/.zoxide.nu

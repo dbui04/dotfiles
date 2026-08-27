@@ -8,9 +8,8 @@ brew bundle
 # Copy config into home
 stow -t "$HOME" ./*/
 
-# Install latexmk as required by vimtex for continuous compilation
-sudo tlmgr update --self
-sudo tlmgr install latexmk
+# Initialise gitleaks hook
+pre-commit install
 
 # Install Rustup
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh

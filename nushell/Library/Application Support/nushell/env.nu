@@ -16,3 +16,17 @@
 #
 # You can remove these comments if you want or leave
 # them for future reference.
+$env.LS_COLORS = "fi=0"
+$env.path ++= [
+    "/opt/homebrew/bin"
+    "~/.local/bin"
+    "~/go/bin"
+    "~/.orbstack/bin"
+]
+$env.SSH_AUTH_SOCK = (
+    $env.home
+    | path join "Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+)
+
+# zoxide
+zoxide init nushell | save -f ~/.zoxide.nu
