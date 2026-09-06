@@ -17,25 +17,3 @@ source "$HOME/.cargo/env"
 
 # Install formatter for nu
 cargo install --git https://github.com/nushell/nufmt
-
-# Neovim additional setup
-## Bloocky calendar sync setup
-read -r -p "Apple ID email: " ICLOUD_EMAIL
-
-SECRETS_FILE="$HOME/.config/nvim/lua/secrets.lua"
-
-cat >"$SECRETS_FILE" <<EOF
-return {
-  icloud_email = "${ICLOUD_EMAIL}",
-}
-EOF
-
-chmod 600 "$SECRETS_FILE"
-unset ICLOUD_EMAIL
-
-echo "Enter Bloocky iCloud app-specific password:"
-security add-generic-password \
-  -a "bloocky" \
-  -s "bloocky-icloud" \
-  -U \
-  -w

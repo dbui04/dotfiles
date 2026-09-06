@@ -1,0 +1,13 @@
+If:
+  PathMatch: '.*\.(cpp|cc|cxx|hpp|hh|hxx)'
+CompileFlags:
+  Add: [
+      -std=c++23,
+      -Wall,
+      -Wextra,
+      -Wpedantic,
+      # -Wconversion,
+      -Wshadow,
+      -Wno-unused-parameter,
+    ]
+  Remove: [-Werror]

@@ -1,35 +1,30 @@
-vim.api.nvim_create_autocmd("PackChanged", {
-  callback = function (ev)
-    local name, kind = ev.data.spec.name, ev.data.kind
-    if name == "nvim-treesitter" and kind == "update" then
-      if not ev.data.active then
-        vim.cmd.packadd("nvim-treesitter")
-      end
-      vim.cmd("TSUpdate")
+Config.now_if_args(function ()
+  local ts_update = function () vim.cmd('TSUpdate') end
+  Config.on_packchanged('nvim-treesitter', { 'update' }, ts_update, ':TSUpdate')
+
+  vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
+
+  local languages = {
+    "astro", "rust", "c", "python", "lua", "markdown", "html", "yaml", "bash", "json", "toml", "typst", "nu"
+  }
+
+  local missing = vim.tbl_filter(function (lang)
+    return #vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false) == 0
+  end, languages)
+  if #missing > 0 then
+    require("nvim-treesitter").install(missing)
+  end
+
+  local filetypes = {}
+
+  for _, lang in ipairs(languages) do
+    for _, ft in ipairs(vim.treesitter.language.get_filetypes(lang)) do
+      table.insert(filetypes, ft)
     end
   end
-})
 
-vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
-
-require("nvim-treesitter").install({
-  "astro",
-  "rust",
-  "cpp",
-  "c",
-  "python",
-  "lua",
-  "markdown",
-  "markdown_inline",
-  "html",
-  "yaml",
-  "bash",
-  "json"
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "c", "cpp", "python", "rust", "markdown", "lua", "html", "astro", "bash", "json", "yaml" },
-  callback = function ()
-    vim.treesitter.start()
+  local ts_start = function (ev)
+    vim.treesitter.start(ev.buf)
   end
-})
+  Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
+end)

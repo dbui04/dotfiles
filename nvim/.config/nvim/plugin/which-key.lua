@@ -1,10 +1,12 @@
-vim.pack.add({
-  "https://github.com/folke/which-key.nvim"
-})
+Config.later(function ()
+  vim.pack.add({
+    "https://github.com/folke/which-key.nvim"
+  })
 
-require("which-key").setup({
-  preset = "modern",
-  triggers = {
-    { "<leader>", mode = { "n", "v" } }
-  }
-})
+  require("which-key").setup({
+    preset = "modern",
+    triggers = {
+      { "<leader>", mode = { "n", "v" } }
+    }
+  })
+end)

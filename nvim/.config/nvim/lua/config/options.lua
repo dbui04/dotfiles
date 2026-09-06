@@ -10,6 +10,7 @@ opt.sidescrolloff = 8 -- Keep 8 columns left/right of cursor
 
 -- Visual settings
 opt.termguicolors = true -- Enable 24-bit colors
+opt.signcolumn = "yes" -- Always show signcolumn (less flicker)
 
 -- Indentation
 opt.tabstop = 2 -- Tab width
@@ -26,8 +27,8 @@ opt.incsearch = true -- Show matches as you type
 
 -- Behavior settings
 opt.hidden = true -- Allow hidden buffers
-opt.mouse = "a" -- Enable mouse support
 opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- Sync with system clipboard
+opt.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
 -- File handling
 -- opt.backup = false -- Don't create backup files
@@ -41,20 +42,24 @@ opt.updatetime = 300 -- Faster completion
 opt.redrawtime = 10000
 opt.maxmempattern = 20000
 
-vim.diagnostic.config({
-	update_in_insert = false,
-	severity_sort = true,
-	float = { border = "rounded", source = "if_many" },
-	underline = { severity = { min = vim.diagnostic.severity.WARN } },
+local diagnostic_opts = {
+  update_in_insert = false,
+  severity_sort = true,
+  float = { border = "rounded", source = "if_many" },
+  underline = { severity = { min = vim.diagnostic.severity.WARN } },
 
-	-- Can switch between these as you prefer
-	virtual_text = true, -- Text shows up at the end of the line
-	virtual_lines = false, -- Text shows up underneath the line, with virtual lines
+  -- Can switch between these as you prefer
+  virtual_text = true,   -- Text shows up at the end of the line
+  virtual_lines = false, -- Text shows up underneath the line, with virtual lines
 
-	-- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
-	jump = {
-		on_jump = function(_, bufnr)
-			vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
-		end,
-	},
-})
+  -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
+  jump = {
+    on_jump = function (_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+    end
+  }
+}
+
+Config.later(function ()
+  vim.diagnostic.config(diagnostic_opts)
+end)
