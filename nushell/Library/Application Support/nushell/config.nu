@@ -21,7 +21,7 @@ alias gcc = gcc-15
 
 # Prefer running AI agents in Docker Sandboxes
 alias codex = sbx run codex
-alias pi = sbx run pi --kit ~/.config/sbx/pi/ # Disable for now because Codex OAuth doesn't work for Pi yet (a sbx bug, see https://github.com/docker/sbx-releases/issues/160) 
+alias pi = sbx run ~/.config/sbx/pi/ # Disable for now because Codex OAuth doesn't work for Pi yet (a sbx bug, see https://github.com/docker/sbx-releases/issues/160) 
 
 $env.config.show_banner = false
 

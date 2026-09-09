@@ -5,7 +5,7 @@ Config.now_if_args(function ()
   vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 
   local languages = {
-    "astro", "rust", "c", "python", "lua", "markdown", "html", "yaml", "bash", "json", "toml", "typst", "nu"
+    "astro", "rust", "c", "python", "lua", "markdown", "html", "yaml", "bash", "json", "toml", "typst", "nu", "matlab"
   }
 
   local missing = vim.tbl_filter(function (lang)

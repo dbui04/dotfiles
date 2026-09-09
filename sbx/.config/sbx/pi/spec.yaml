@@ -5,7 +5,7 @@ displayName: Pi
 description: A minimal agent harness.
 
 sandbox:
-  image: "docker/sandbox-templates:shell-docker"
+  image: docker.io/sbx/pi-image:latest
   entrypoint: [pi]
 
 permissions:
@@ -27,9 +27,6 @@ credentials:
       tokenEndpoint:
         host: auth.openai.com
         path: /oauth/token
-      # sentinels:
-      #   accessToken: openai-access-proxy-managed
-      #   refreshToken: openai-refresh-proxy-managed
       credentialFile:
         path: ~/.pi/agent/auth.json
         structure:

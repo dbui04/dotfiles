@@ -6,7 +6,11 @@ command = /opt/homebrew/bin/nu
 shell-integration = nushell
 shell-integration-features = sudo,ssh-terminfo,ssh-env
 # theme = light: Gruvbox Material Light, dark: Gruvbox Material Dark
-theme = dark: everforest-dark-med, light: everforest-light-med
+theme = light: Kanagawa Lotus, dark: kanagawa-paper-ink
+# theme = light: everforest-light-med, dark: everforest-dark-med
+# theme = light: kanso-pearl, dark: kanagawa-paper-ink
+# theme = light: TokyoNight Day, dark: TokyoNight Storm
+# theme = light: Dayfox, dark: NightFox
 
 keybind = ctrl+h=goto_split:left
 keybind = ctrl+j=goto_split:bottom
