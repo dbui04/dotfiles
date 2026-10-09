@@ -27,6 +27,7 @@ opt.incsearch = true -- Show matches as you type
 
 -- Behavior settings
 opt.hidden = true -- Allow hidden buffers
+opt.updatetime = 300 -- Delay for idle events and swap writes
 opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- Sync with system clipboard
 opt.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
@@ -35,12 +36,6 @@ opt.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 -- opt.writebackup = false -- Don't create backup before writing
 -- opt.swapfile = false -- Don't create swap files
 opt.undofile = true -- Persistent undo
-
--- Performance settings
-opt.synmaxcol = 300 -- Syntax highlighting limit
-opt.updatetime = 300 -- Faster completion
-opt.redrawtime = 10000
-opt.maxmempattern = 20000
 
 local diagnostic_opts = {
   update_in_insert = false,

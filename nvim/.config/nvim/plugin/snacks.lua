@@ -1,4 +1,4 @@
-Config.later(function ()
+Config.now(function ()
   vim.pack.add({
     "https://github.com/folke/snacks.nvim"
   })

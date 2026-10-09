@@ -9,7 +9,7 @@ brew "pre-commit" # hook to run gitleaks before every commit
 
 # Containers, VMs and agent isolation
 cask "orbstack" # Docker and Linux VMs
-cask "docker/tap/sbx", trusted: true # Docker Sandboxes runs coding agents inside microVMs
+cask "codex" # ChatGPT Codex-CLI
 
 # Neovim and runtime dependencies
 brew "neovim" # favorite text editor
@@ -18,6 +18,9 @@ brew "ripgrep" # Needed by mini.pick
 brew "fd" # Needed by mini.pick
 brew "imagemagick" # required by neovim's snacks.image
 brew "ghostscript" # used by imagemagick to render pdf
+
+# C++ tools
+brew "cmake"
 
 
 # Language servers, formatters, and linters

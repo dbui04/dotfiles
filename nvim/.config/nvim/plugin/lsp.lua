@@ -34,15 +34,11 @@ Config.now_if_args(function ()
   -- YAML
   vim.lsp.enable("yamlls")
 
-  -- Latex
-  vim.lsp.enable("texlab")
-
   -- nu
   vim.lsp.enable("nushell")
 
   -- Typst
   vim.lsp.enable("tinymist")
-
   vim.keymap.set("n", "<leader>tp", function ()
     local client = vim.lsp.get_clients({
       name = "tinymist",
