@@ -26,7 +26,7 @@ brew bundle
 - To create symlinks for all configurations:
 
 ```sh
-stow -t ~ ./*/
+stow -t ~ */
 # -t sets the target destination ($HOME in this case). Without this option, stow will by default deploy to the current parent folder.
 ```
 

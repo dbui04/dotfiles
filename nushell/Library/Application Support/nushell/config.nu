@@ -17,7 +17,17 @@
 # options using:
 #     config nu --doc | nu-highlight | less -R
 
-alias gcc = gcc-15
+# Brew's gcc aliases
+def --wrapped gcc [...args] {
+    let cc = glob "/opt/homebrew/opt/gcc/bin/gcc-[0-9]*" | first
+    ^$cc ...$args
+}
+
+# Brew's g++ aliases
+def --wrapped g++ [...args] {
+    let cxx = glob "/opt/homebrew/opt/gcc/bin/g++-[0-9]*" | first
+    ^$cxx ...$args
+}
 
 $env.config.show_banner = false
 

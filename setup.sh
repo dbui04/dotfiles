@@ -6,7 +6,7 @@ set -euo pipefail
 brew bundle
 
 # Copy config into home
-stow -t "$HOME" ./*/
+stow -t "$HOME" */
 
 # Initialise gitleaks hook
 pre-commit install

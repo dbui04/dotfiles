@@ -6,7 +6,7 @@ Config.now(function ()
   require("snacks").setup({
     picker = { focus = "list" },
     indent = {},
-    image = {}
+    image = { enabled = false }
   })
 
   local map = vim.keymap.set

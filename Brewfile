@@ -51,4 +51,5 @@ brew "yaml-language-server" # YAML lsp + formatter
 
 # Typst
 brew "tinymist" # Typst LSP and formatter
+brew "typst" # typst-cli for compilation
 
