@@ -17,6 +17,9 @@
 # options using:
 #     config nu --doc | nu-highlight | less -R
 
+# Tailscale
+alias tailscale = /Applications/Tailscale.app/Contents/MacOS/Tailscale
+
 # Brew's gcc aliases
 def --wrapped gcc [...args] {
     let cc = glob "/opt/homebrew/opt/gcc/bin/gcc-[0-9]*" | first
@@ -30,6 +33,7 @@ def --wrapped g++ [...args] {
 }
 
 $env.config.show_banner = false
+$env.config.edit_mode = "vi"
 
 $env.EDITOR = "nvim"
 $env.VISUAL = "nvim"

@@ -12,7 +12,7 @@ Config.later(function ()
       }
     },
     formatters_by_ft = {
-      markdown = { "mdformat" },
+      markdown = { "deno_fmt" },
       json = { "jq" },
       nu = { "nufmt" }
     },

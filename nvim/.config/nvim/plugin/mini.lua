@@ -7,7 +7,9 @@ Config.now_if_args(function ()
   completion.setup({
     lsp_completion = {
       source_func = "omnifunc",
-      auto_setup = false
+      auto_setup = false,
+      -- Work around mini.snippets errors on implicit completion acceptance.
+      snippet_insert = vim.snippet.expand
     }
   })
 
@@ -73,12 +75,14 @@ Config.later(function ()
   -- Smart Tab behavior
   local map_multistep = require("mini.keymap").map_multistep
 
-  map_multistep("i", "<Tab>", {
+  map_multistep({ "i", "s" }, "<Tab>", {
+    "vimsnippet_next",
     "minisnippets_next",
     "minisnippets_expand"
   })
 
-  map_multistep("i", "<S-Tab>", {
+  map_multistep({ "i", "s" }, "<S-Tab>", {
+    "vimsnippet_prev",
     "minisnippets_prev"
   })
 end)

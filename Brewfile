@@ -37,9 +37,6 @@ brew "shfmt" # bash formatter, invoked by bash-language-server
 # Lua
 brew "emmylua_ls" # Lua lsp + formatter
 
-# Markdown
-brew "mdformat" # Formatter for MD
-
 # TOML
 brew "tombi" # LSP + Formatter for TOML
 

@@ -24,13 +24,15 @@ $env.path ++= [
     "~/.orbstack/bin"
 ]
 
-$env.SSH_AUTH_SOCK = (
-    $env.home
-    | path join "Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
-)
+# $env.SSH_AUTH_SOCK = (
+#     $env.home
+#     | path join "Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+# )
 
 $env.VCPKG_ROOT = ($nu.home-dir | path join "vcpkg")
 $env.PATH ++= [$env.VCPKG_ROOT]
+
+$env.PATH = ($env.PATH | prepend "/opt/homebrew/opt/avr-gcc@16/bin")
 
 # zoxide
 zoxide init nushell | save -f ~/.zoxide.nu

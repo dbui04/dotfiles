@@ -4,6 +4,12 @@ Config.now_if_args(function ()
   })
 
   -- C/C++
+  vim.lsp.config("clangd", {
+    cmd = {
+      "clangd",
+      "--query-driver=/opt/homebrew/opt/avr-gcc@*/bin/avr-g++"
+    }
+  })
   vim.lsp.enable("clangd")
 
   -- Python
